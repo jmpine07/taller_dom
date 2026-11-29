@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semáforo interactivo</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 32rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      text-align: center;
+    }
+
+    .semaforo {
+      display: grid;
+      gap: 0.75rem;
+      width: max-content;
+      margin: 1rem auto;
+      padding: 1rem;
+      border-radius: 1rem;
+      background-color: #1e293b;
+    }
+
+    .luz {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background-color: #475569;
+    }
+
+    .semaforo[data-activa="rojo"] .rojo {
+      background-color: #ff4d4d;
+    }
+
+    .semaforo[data-activa="amarillo"] .amarillo {
+      background-color: #facc15;
+    }
+
+    .semaforo[data-activa="verde"] .verde {
+      background-color: #4ade80;
+    }
+
+    button {
+      font: inherit;
+      padding: 0.5rem 0.75rem;
+    }
+
+    #estado {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Semáforo interactivo</h1>
+
+  <div id="semaforo" class="semaforo" aria-hidden="true">
+    <div class="luz rojo"></div>
+    <div class="luz amarillo"></div>
+    <div class="luz verde"></div>
+  </div>
+
+  <button type="button" data-color="rojo">Rojo</button>
+  <button type="button" data-color="amarillo">Amarillo</button>
+  <button type="button" data-color="verde">Verde</button>
+
+  <p id="estado" role="status">Elige un color.</p>
+
+  <script>
+    const semaforo = document.getElementById("semaforo");
+    const estado = document.getElementById("estado");
+    const botones = document.querySelectorAll("button[data-color]");
+
+    const mensajes = {
+      rojo: "Detente",
+      amarillo: "Precaución",
+      verde: "Puedes avanzar"
+    };
+
+    botones.forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const color = boton.dataset.color;
+
+        semaforo.dataset.activa = color;
+        estado.textContent = mensajes[color];
+      });
+    });
+  </script>
+</body>
+</html>
