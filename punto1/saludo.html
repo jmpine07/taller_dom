@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saludo personalizado</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 32rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    input,
+    button {
+      font: inherit;
+      padding: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Saludo personalizado</h1>
+
+  <form id="formulario-saludo">
+    <label for="nombre">Escribe tu nombre</label>
+    <input id="nombre" type="text" autocomplete="given-name">
+    <button type="submit">Saludar</button>
+  </form>
+
+  <p id="resultado" aria-live="polite"></p>
+
+  <script>
+    const formulario = document.getElementById("formulario-saludo");
+    const campoNombre = document.getElementById("nombre");
+    const resultado = document.getElementById("resultado");
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const nombre = campoNombre.value.trim();
+
+      if (nombre === "") {
+        resultado.textContent = "Por favor, escribe tu nombre primero.";
+        campoNombre.focus();
+        return;
+      }
+
+      resultado.textContent = `¡Hola, ${nombre}! Bienvenido(a).`;
+    });
+  </script>
+</body>
+</html>
