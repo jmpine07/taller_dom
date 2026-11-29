@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cambiador de color</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 32rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    select {
+      font: inherit;
+      padding: 0.4rem;
+    }
+
+    .tarjeta {
+      margin-top: 1rem;
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      color: #172033;
+    }
+
+    .tarjeta[data-color="azul"] {
+      background-color: #dbeafe;
+    }
+
+    .tarjeta[data-color="verde"] {
+      background-color: #dcfce7;
+    }
+
+    .tarjeta[data-color="amarillo"] {
+      background-color: #fef3c7;
+    }
+
+    .tarjeta[data-color="rosa"] {
+      background-color: #fce7f3;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cambiador de color</h1>
+
+  <label for="color">Color de fondo</label>
+  <select id="color">
+    <option value="azul" selected>Azul</option>
+    <option value="verde">Verde</option>
+    <option value="amarillo">Amarillo</option>
+    <option value="rosa">Rosa</option>
+  </select>
+
+  <section id="tarjeta" class="tarjeta" data-color="azul">
+    <h2>Mi tarjeta</h2>
+    <p>Elige un color para personalizar el fondo.</p>
+  </section>
+
+  <script>
+    const selectorColor = document.getElementById("color");
+    const tarjeta = document.getElementById("tarjeta");
+
+    selectorColor.addEventListener("change", () => {
+      tarjeta.dataset.color = selectorColor.value;
+    });
+  </script>
+</body>
+</html>
