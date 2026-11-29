@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de registro</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 32rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    .campo {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    input,
+    button {
+      font: inherit;
+      padding: 0.5rem;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    input[aria-invalid="true"] {
+      border: 2px solid #b91c1c;
+    }
+
+    .error {
+      margin: 0.25rem 0 0;
+      color: #b91c1c;
+    }
+
+    #resultado {
+      color: #166534;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Formulario de registro</h1>
+
+  <form id="registro" novalidate>
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" autocomplete="name"
+             required aria-describedby="error-nombre">
+      <p id="error-nombre" class="error" hidden></p>
+    </div>
+
+    <div class="campo">
+      <label for="correo">Correo</label>
+      <input id="correo" type="email" autocomplete="email"
+             required aria-describedby="error-correo">
+      <p id="error-correo" class="error" hidden></p>
+    </div>
+
+    <div class="campo">
+      <label for="edad">Edad</label>
+      <input id="edad" type="number" min="18" step="any"
+             required aria-describedby="error-edad">
+      <p id="error-edad" class="error" hidden></p>
+    </div>
+
+    <button type="submit">Registrarme</button>
+  </form>
+
+  <p id="resultado" role="status"></p>
+
+  <script>
+    const formulario = document.getElementById("registro");
+    const nombre = document.getElementById("nombre");
+    const correo = document.getElementById("correo");
+    const edad = document.getElementById("edad");
+    const resultado = document.getElementById("resultado");
+
+    function mostrarError(campo, mensaje) {
+      const error = document.getElementById(`error-${campo.id}`);
+      error.textContent = mensaje;
+      error.hidden = mensaje === "";
+      campo.setAttribute("aria-invalid", String(mensaje !== ""));
+    }
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      resultado.textContent = "";
+
+      const nombreValido = nombre.value.trim() !== "";
+      const correoValido = correo.value.trim().includes("@");
+      const edadIngresada = edad.valueAsNumber;
+      const edadValida = Number.isFinite(edadIngresada) && edadIngresada >= 18;
+
+      mostrarError(nombre, nombreValido ? "" : "Escribe tu nombre.");
+      mostrarError(correo, correoValido ? "" : "Escribe un correo válido.");
+      mostrarError(edad, edadValida ? "" : "Escribe una edad de 18 años o más.");
+
+      const primerCampoInvalido =
+        formulario.querySelector('[aria-invalid="true"]');
+
+      if (primerCampoInvalido) {
+        primerCampoInvalido.focus();
+        return;
+      }
+
+      resultado.textContent = "Registro completado correctamente";
+    });
+  </script>
+</body>
+</html>
