@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de tabla de multiplicar</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 32rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    input,
+    button {
+      font: inherit;
+      padding: 0.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 0.5rem;
+      border: 1px solid #cbd5e1;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      background-color: #e2e8f0;
+    }
+
+    #aviso {
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <h1>Generador de tabla de multiplicar</h1>
+
+  <form id="formulario-tabla" novalidate>
+    <label for="numero">Número</label>
+    <input id="numero" type="number" step="any" required
+           aria-describedby="aviso">
+    <button type="submit">Generar tabla</button>
+  </form>
+
+  <p id="aviso" role="status"></p>
+
+  <div id="resultados">
+    <table id="tabla" hidden>
+      <caption id="titulo-tabla"></caption>
+      <thead>
+        <tr>
+          <th scope="col">Multiplicador</th>
+          <th scope="col">Operación</th>
+        </tr>
+      </thead>
+      <tbody id="filas"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const formulario = document.getElementById("formulario-tabla");
+    const campoNumero = document.getElementById("numero");
+    const aviso = document.getElementById("aviso");
+    const tabla = document.getElementById("tabla");
+    const tituloTabla = document.getElementById("titulo-tabla");
+    const filas = document.getElementById("filas");
+
+    const formato = new Intl.NumberFormat("es", {
+      useGrouping: false,
+      maximumSignificantDigits: 15
+    });
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const numero = campoNumero.valueAsNumber;
+
+      if (!Number.isFinite(numero)) {
+        aviso.textContent = "Por favor, escribe un número válido.";
+        campoNumero.focus();
+        return;
+      }
+
+      if (!Number.isFinite(numero * 10)) {
+        aviso.textContent = "Escribe un número de menor magnitud.";
+        campoNumero.focus();
+        return;
+      }
+
+      aviso.textContent = "";
+      filas.replaceChildren();
+
+      const numeroVisible = formato.format(numero);
+      tituloTabla.textContent = `Tabla del ${numeroVisible}`;
+
+      for (let multiplicador = 1; multiplicador <= 10; multiplicador += 1) {
+        const producto = formato.format(numero * multiplicador);
+        const fila = filas.insertRow();
+
+        fila.insertCell().textContent = multiplicador;
+        fila.insertCell().textContent =
+          `${numeroVisible} × ${multiplicador} = ${producto}`;
+      }
+
+      tabla.hidden = false;
+    });
+  </script>
+</body>
+</html>
