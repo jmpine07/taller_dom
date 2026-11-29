@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjeta de perfil en vivo</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 32rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 0.5rem;
+      font: inherit;
+    }
+
+    .tarjeta {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .marco-foto {
+      display: grid;
+      place-items: center;
+      width: 7rem;
+      height: 7rem;
+      margin-inline: auto;
+      overflow: hidden;
+      border-radius: 50%;
+      background-color: #e2e8f0;
+    }
+
+    .marco-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tarjeta de perfil en vivo</h1>
+
+  <form id="formulario-perfil">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" type="text">
+
+    <label for="profesion">Profesión</label>
+    <input id="profesion" type="text">
+
+    <label for="url-foto">URL de la foto</label>
+    <input id="url-foto" type="url" placeholder="https://…">
+  </form>
+
+  <section class="tarjeta" aria-labelledby="nombre-perfil">
+    <div class="marco-foto">
+      <span id="foto-provisional">Sin foto</span>
+      <img id="foto-perfil" alt="Foto de perfil" hidden>
+    </div>
+    <h2 id="nombre-perfil">Tu nombre</h2>
+    <p id="profesion-perfil">Tu profesión</p>
+  </section>
+
+  <script>
+    const formulario = document.getElementById("formulario-perfil");
+    const campoNombre = document.getElementById("nombre");
+    const campoProfesion = document.getElementById("profesion");
+    const campoFoto = document.getElementById("url-foto");
+
+    const nombrePerfil = document.getElementById("nombre-perfil");
+    const profesionPerfil = document.getElementById("profesion-perfil");
+    const fotoPerfil = document.getElementById("foto-perfil");
+    const fotoProvisional = document.getElementById("foto-provisional");
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+    });
+
+    campoNombre.addEventListener("input", () => {
+      nombrePerfil.textContent = campoNombre.value.trim() || "Tu nombre";
+    });
+
+    campoProfesion.addEventListener("input", () => {
+      profesionPerfil.textContent =
+        campoProfesion.value.trim() || "Tu profesión";
+    });
+
+    campoFoto.addEventListener("input", () => {
+      const url = campoFoto.value.trim();
+
+      fotoPerfil.hidden = true;
+      fotoProvisional.hidden = false;
+
+      if (!campoFoto.validity.valid || !/^https?:\/\//i.test(url)) {
+        fotoPerfil.removeAttribute("src");
+        return;
+      }
+
+      fotoPerfil.src = url;
+    });
+
+    fotoPerfil.addEventListener("load", () => {
+      fotoPerfil.hidden = false;
+      fotoProvisional.hidden = true;
+    });
+  </script>
+</body>
+</html>
