@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de compras</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 32rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    input,
+    button {
+      font: inherit;
+      padding: 0.5rem;
+    }
+
+    #aviso {
+      color: #b91c1c;
+    }
+
+    #lista-compras {
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <h1>Lista de compras</h1>
+
+  <form id="formulario-compras">
+    <label for="producto">Producto</label>
+    <input id="producto" type="text" aria-describedby="aviso">
+    <button type="submit">Agregar</button>
+  </form>
+
+  <p id="aviso" role="status"></p>
+  <ul id="lista-compras"></ul>
+
+  <script>
+    const formulario = document.getElementById("formulario-compras");
+    const campoProducto = document.getElementById("producto");
+    const aviso = document.getElementById("aviso");
+    const lista = document.getElementById("lista-compras");
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const producto = campoProducto.value.trim();
+
+      if (producto === "") {
+        aviso.textContent = "Por favor, escribe un producto antes de agregarlo.";
+        campoProducto.focus();
+        return;
+      }
+
+      const elemento = document.createElement("li");
+      elemento.textContent = producto;
+      lista.append(elemento);
+
+      aviso.textContent = "";
+      campoProducto.value = "";
+      campoProducto.focus();
+    });
+  </script>
+</body>
+</html>
