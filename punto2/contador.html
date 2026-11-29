@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contador de clics</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 32rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    #total {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    button {
+      font: inherit;
+      padding: 0.5rem 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Contador de clics</h1>
+
+  <p aria-live="polite">Total de clics: <span id="total">0</span></p>
+
+  <button id="sumar" type="button">Sumar clic</button>
+  <button id="reiniciar" type="button">Reiniciar</button>
+
+  <script>
+    const total = document.getElementById("total");
+    const botonSumar = document.getElementById("sumar");
+    const botonReiniciar = document.getElementById("reiniciar");
+
+    let clics = 0;
+
+    botonSumar.addEventListener("click", () => {
+      clics += 1;
+      total.textContent = clics;
+    });
+
+    botonReiniciar.addEventListener("click", () => {
+      clics = 0;
+      total.textContent = clics;
+    });
+  </script>
+</body>
+</html>
