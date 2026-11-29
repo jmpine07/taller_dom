@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de IMC</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 32rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    input,
+    button {
+      font: inherit;
+      padding: 0.5rem;
+    }
+
+    #resultado {
+      font-weight: bold;
+    }
+
+    #resultado[data-rango="primero"] {
+      color: #1d4ed8;
+    }
+
+    #resultado[data-rango="segundo"] {
+      color: #166534;
+    }
+
+    #resultado[data-rango="tercero"] {
+      color: #9a3412;
+    }
+  </style>
+</head>
+<body>
+  <h1>Calculadora de IMC</h1>
+
+  <form id="formulario-imc" novalidate>
+    <p>
+      <label for="peso">Peso en kilogramos</label>
+      <input id="peso" type="number" step="any" required>
+    </p>
+
+    <p>
+      <label for="estatura">Estatura en metros</label>
+      <input id="estatura" type="number" step="any" required>
+    </p>
+
+    <button type="submit">Calcular IMC</button>
+  </form>
+
+  <p id="resultado" role="status"></p>
+
+  <script>
+    const formulario = document.getElementById("formulario-imc");
+    const campoPeso = document.getElementById("peso");
+    const campoEstatura = document.getElementById("estatura");
+    const resultado = document.getElementById("resultado");
+
+    // Límites de ejemplo. Sustitúyelos por los que definan en clase.
+    const primerLimite = 20;
+    const segundoLimite = 25;
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      delete resultado.dataset.rango;
+
+      const peso = campoPeso.valueAsNumber;
+      const estatura = campoEstatura.valueAsNumber;
+
+      if (!Number.isFinite(peso) || peso <= 0) {
+        resultado.textContent =
+          "Por favor, escribe un peso en kilogramos mayor que cero.";
+        campoPeso.focus();
+        return;
+      }
+
+      if (!Number.isFinite(estatura) || estatura <= 0) {
+        resultado.textContent =
+          "Por favor, escribe una estatura en metros mayor que cero.";
+        campoEstatura.focus();
+        return;
+      }
+
+      const imc = peso / (estatura * estatura);
+      resultado.textContent = `Tu IMC es ${imc.toFixed(2)}`;
+
+      if (imc < primerLimite) {
+        resultado.dataset.rango = "primero";
+      } else if (imc < segundoLimite) {
+        resultado.dataset.rango = "segundo";
+      } else {
+        resultado.dataset.rango = "tercero";
+      }
+    });
+  </script>
+</body>
+</html>
