@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vista previa de texto</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 32rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 0.5rem;
+      font: inherit;
+    }
+
+    #vista-previa {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <h1>Vista previa de texto</h1>
+
+  <label for="mensaje">Escribe tu mensaje</label>
+  <textarea id="mensaje" rows="4"></textarea>
+
+  <p id="vista-previa"></p>
+
+  <script>
+    const campoMensaje = document.getElementById("mensaje");
+    const vistaPrevia = document.getElementById("vista-previa");
+
+    campoMensaje.addEventListener("input", () => {
+      vistaPrevia.textContent = campoMensaje.value;
+    });
+  </script>
+</body>
+</html>
