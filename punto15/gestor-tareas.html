@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de tareas</title>
+  <style>
+    body {
+      max-width: 36rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      font-family: system-ui, sans-serif;
+    }
+
+    label {
+      display: block;
+      margin: 0.75rem 0 0.25rem;
+    }
+
+    input,
+    select,
+    button {
+      font: inherit;
+      padding: 0.4rem;
+    }
+
+    .tarea {
+      margin-bottom: 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+      overflow-wrap: anywhere;
+    }
+
+    .tarea[data-estado="completada"] {
+      background-color: #f1f5f9;
+    }
+
+    .tarea[data-estado="completada"] .nombre-tarea {
+      text-decoration: line-through;
+    }
+
+    .detalle-tarea {
+      display: none;
+      margin: 0.5rem 0 0;
+      color: #475569;
+    }
+
+    .tarea:hover .detalle-tarea,
+    .tarea:focus-within .detalle-tarea {
+      display: block;
+    }
+
+    #aviso {
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <h1>Gestor de tareas</h1>
+
+  <form id="formulario-tareas">
+    <label for="nombre">Tarea</label>
+    <input id="nombre" type="text" aria-describedby="aviso">
+
+    <label for="prioridad">Prioridad</label>
+    <select id="prioridad">
+      <option value="Baja">Baja</option>
+      <option value="Media">Media</option>
+      <option value="Alta">Alta</option>
+    </select>
+
+    <button type="submit">Agregar tarea</button>
+    <p id="aviso" role="status"></p>
+  </form>
+
+  <p id="contador" role="status">Tareas pendientes: 0</p>
+
+  <label for="filtro">Mostrar tareas</label>
+  <select id="filtro">
+    <option value="todas">Todas</option>
+    <option value="pendiente">Pendientes</option>
+    <option value="completada">Completadas</option>
+  </select>
+
+  <ul id="lista-tareas"></ul>
+
+  <script>
+    const formulario = document.getElementById("formulario-tareas");
+    const campoNombre = document.getElementById("nombre");
+    const campoPrioridad = document.getElementById("prioridad");
+    const aviso = document.getElementById("aviso");
+    const contador = document.getElementById("contador");
+    const filtro = document.getElementById("filtro");
+    const lista = document.getElementById("lista-tareas");
+
+    function actualizarLista() {
+      const pendientes = lista.querySelectorAll('[data-estado="pendiente"]');
+      contador.textContent = `Tareas pendientes: ${pendientes.length}`;
+
+      for (const tarea of lista.children) {
+        tarea.hidden =
+          filtro.value !== "todas" && tarea.dataset.estado !== filtro.value;
+      }
+    }
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const nombre = campoNombre.value.trim();
+
+      if (nombre === "") {
+        aviso.textContent = "Escribe una tarea antes de agregarla.";
+        campoNombre.focus();
+        return;
+      }
+
+      const tarea = document.createElement("li");
+      tarea.className = "tarea";
+      tarea.dataset.estado = "pendiente";
+
+      const nombreVisible = document.createElement("strong");
+      nombreVisible.className = "nombre-tarea";
+      nombreVisible.textContent = nombre;
+
+      const prioridad = document.createElement("p");
+      prioridad.textContent = `Prioridad: ${campoPrioridad.value}`;
+
+      const completar = document.createElement("button");
+      completar.type = "button";
+      completar.textContent = "Completar";
+
+      const eliminar = document.createElement("button");
+      eliminar.type = "button";
+      eliminar.textContent = "Eliminar";
+
+      const detalle = document.createElement("p");
+      detalle.className = "detalle-tarea";
+      detalle.textContent = "Esta tarea sigue pendiente.";
+
+      completar.addEventListener("click", () => {
+        tarea.dataset.estado = "completada";
+        completar.textContent = "Completada";
+        completar.disabled = true;
+        detalle.textContent = "Esta tarea ya está terminada.";
+        actualizarLista();
+      });
+
+      eliminar.addEventListener("click", () => {
+        tarea.remove();
+        actualizarLista();
+      });
+
+      tarea.append(nombreVisible, prioridad, completar, " ", eliminar, detalle);
+      lista.append(tarea);
+
+      aviso.textContent = "";
+      campoNombre.value = "";
+      campoNombre.focus();
+      actualizarLista();
+    });
+
+    filtro.addEventListener("change", actualizarLista);
+  </script>
+</body>
+</html>
