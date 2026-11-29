@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensaje al presionar Enter</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 32rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 0.5rem;
+      font: inherit;
+    }
+
+    #resultado {
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <h1>Mensaje al presionar Enter</h1>
+
+  <label for="tarea">Tarea</label>
+  <input id="tarea" type="text" placeholder="Escribe una tarea">
+
+  <p id="resultado" aria-live="polite"></p>
+
+  <script>
+    const campoTarea = document.getElementById("tarea");
+    const resultado = document.getElementById("resultado");
+
+    campoTarea.addEventListener("keydown", (evento) => {
+      if (evento.key !== "Enter" || evento.isComposing) {
+        return;
+      }
+
+      const tarea = campoTarea.value.trim();
+
+      if (tarea === "") {
+        return;
+      }
+
+      resultado.textContent = 'Nueva tarea: ${tarea}';
+      campoTarea.value = "";
+    });
+  </script>
+</body>
+</html>
