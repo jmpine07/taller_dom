@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de imágenes</title>
+  <style>
+    body {
+      max-width: 42rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      font-family: system-ui, sans-serif;
+    }
+
+    #imagen-principal {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 0.75rem;
+    }
+
+    .miniaturas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .miniatura {
+      padding: 0.2rem;
+      border: 3px solid transparent;
+      border-radius: 0.5rem;
+      background-color: transparent;
+      cursor: pointer;
+    }
+
+    .miniatura img {
+      display: block;
+      width: 5rem;
+      height: 3.5rem;
+      object-fit: cover;
+      border-radius: 0.25rem;
+    }
+
+    .miniatura.activa {
+      border-color: #1d4ed8;
+    }
+
+    .miniatura:focus-visible {
+      outline: 2px solid #1e293b;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Galería de imágenes</h1>
+
+  <h2 id="titulo-imagen" aria-live="polite">Montaña</h2>
+  <img id="imagen-principal" src="montana.jpg" alt="Paisaje de montaña">
+
+  <p>Elige una imagen</p>
+  <div class="miniaturas">
+    <button type="button" class="miniatura activa"
+            data-titulo="Montaña" aria-label="Montaña" aria-pressed="true">
+      <img src="montana.jpg" alt="Paisaje de montaña">
+    </button>
+
+    <button type="button" class="miniatura"
+            data-titulo="Playa" aria-label="Playa" aria-pressed="false">
+      <img src="playa.jpg" alt="Paisaje de playa">
+    </button>
+
+    <button type="button" class="miniatura"
+            data-titulo="Bosque" aria-label="Bosque" aria-pressed="false">
+      <img src="bosque.jpg" alt="Paisaje de bosque">
+    </button>
+  </div>
+
+  <script>
+    const imagenPrincipal = document.getElementById("imagen-principal");
+    const tituloImagen = document.getElementById("titulo-imagen");
+    const miniaturas = document.querySelectorAll(".miniatura");
+
+    miniaturas.forEach((miniatura) => {
+      miniatura.addEventListener("click", () => {
+        const imagenElegida = miniatura.querySelector("img");
+
+        imagenPrincipal.src = imagenElegida.src;
+        imagenPrincipal.alt = imagenElegida.alt;
+        tituloImagen.textContent = miniatura.dataset.titulo;
+
+        miniaturas.forEach((boton) => {
+          const seleccionada = boton === miniatura;
+
+          boton.classList.toggle("activa", seleccionada);
+          boton.setAttribute("aria-pressed", String(seleccionada));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
