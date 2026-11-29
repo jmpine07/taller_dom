@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de presupuesto</title>
+  <style>
+    body {
+      max-width: 34rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      font-family: system-ui, sans-serif;
+    }
+
+    label {
+      display: block;
+      margin: 0.75rem 0 0.25rem;
+    }
+
+    input,
+    button {
+      font: inherit;
+      padding: 0.5rem;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    button {
+      margin-top: 0.75rem;
+    }
+
+    #lista-gastos {
+      overflow-wrap: anywhere;
+    }
+
+    .negativo,
+    #error,
+    #aviso-presupuesto {
+      color: #b91c1c;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Calculadora de presupuesto</h1>
+
+  <form id="formulario-gastos" novalidate>
+    <label for="presupuesto">Presupuesto inicial</label>
+    <input id="presupuesto" type="number" min="0" step="0.01" required>
+
+    <label for="nombre-gasto">Nombre del gasto</label>
+    <input id="nombre-gasto" type="text" required>
+
+    <label for="valor-gasto">Valor del gasto</label>
+    <input id="valor-gasto" type="number" min="0.01" step="0.01" required>
+
+    <button type="submit">Agregar gasto</button>
+    <p id="error" role="status"></p>
+  </form>
+
+  <h2>Gastos registrados</h2>
+  <ul id="lista-gastos"></ul>
+
+  <h2>Resumen</h2>
+  <dl>
+    <dt>Presupuesto inicial</dt>
+    <dd id="presupuesto-visible">—</dd>
+    <dt>Total gastado</dt>
+    <dd id="total-visible">0</dd>
+    <dt>Dinero restante</dt>
+    <dd id="restante-visible">—</dd>
+  </dl>
+  <p id="aviso-presupuesto" role="status"></p>
+
+  <script>
+    const formulario = document.getElementById("formulario-gastos");
+    const campoPresupuesto = document.getElementById("presupuesto");
+    const campoNombre = document.getElementById("nombre-gasto");
+    const campoValor = document.getElementById("valor-gasto");
+    const lista = document.getElementById("lista-gastos");
+    const error = document.getElementById("error");
+
+    const presupuestoVisible = document.getElementById("presupuesto-visible");
+    const totalVisible = document.getElementById("total-visible");
+    const restanteVisible = document.getElementById("restante-visible");
+    const avisoPresupuesto = document.getElementById("aviso-presupuesto");
+
+    const formato = new Intl.NumberFormat("es-CO", {
+      maximumFractionDigits: 2
+    });
+
+    let totalCentavos = 0;
+
+    function leerCentavos(campo) {
+      const centavos = Math.round(campo.valueAsNumber * 100);
+      return campo.validity.valid && Number.isSafeInteger(centavos)
+        ? centavos
+        : null;
+    }
+
+    function formatearMonto(centavos) {
+      return formato.format(centavos / 100);
+    }
+
+    function actualizarResumen() {
+      const presupuesto = leerCentavos(campoPresupuesto);
+      const restante = presupuesto === null ? null : presupuesto - totalCentavos;
+      const presupuestoSuperado = restante !== null && restante < 0;
+
+      presupuestoVisible.textContent =
+        presupuesto === null ? "—" : formatearMonto(presupuesto);
+      totalVisible.textContent = formatearMonto(totalCentavos);
+      restanteVisible.textContent =
+        restante === null ? "—" : formatearMonto(restante);
+
+      restanteVisible.classList.toggle("negativo", presupuestoSuperado);
+      avisoPresupuesto.textContent =
+        presupuestoSuperado ? "Has superado tu presupuesto" : "";
+    }
+
+    campoPresupuesto.addEventListener("input", actualizarResumen);
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const nombre = campoNombre.value.trim();
+      const valor = leerCentavos(campoValor);
+
+      if (leerCentavos(campoPresupuesto) === null) {
+        error.textContent = "Escribe un presupuesto válido de cero o más.";
+        campoPresupuesto.focus();
+        return;
+      }
+
+      if (nombre === "") {
+        error.textContent = "Escribe el nombre del gasto.";
+        campoNombre.focus();
+        return;
+      }
+
+      if (valor === null || !Number.isSafeInteger(totalCentavos + valor)) {
+        error.textContent = "Escribe un valor válido mayor que cero, con hasta dos decimales.";
+        campoValor.focus();
+        return;
+      }
+
+      const elemento = document.createElement("li");
+      elemento.textContent = `${nombre} — ${formatearMonto(valor)}`;
+      lista.append(elemento);
+
+      totalCentavos += valor;
+      actualizarResumen();
+
+      error.textContent = "";
+      campoNombre.value = "";
+      campoValor.value = "";
+      campoNombre.focus();
+    });
+  </script>
+</body>
+</html>
